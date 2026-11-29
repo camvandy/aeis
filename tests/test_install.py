@@ -70,11 +70,11 @@ class InstallerTests(unittest.TestCase):
         with (new / 'agents' / PROFILE).open('a', encoding='utf-8') as f:
             f.write('\nSynthetic update for testing.\n')
         self.run_cli('update', script=new / 'scripts/aeis.py')
-        self.assertIn('Synthetic update', (self.target / PROFILE).read_text())
+        self.assertIn('Synthetic update', (self.target / PROFILE).read_text(encoding='utf-8'))
         receipt = next((self.home / 'aeis-installations').glob('*.json'))
         self.assertEqual(json.loads(receipt.read_text())['version'], '1.0.1')
         self.run_cli('update')
-        self.assertNotIn('Synthetic update', (self.target / PROFILE).read_text())
+        self.assertNotIn('Synthetic update', (self.target / PROFILE).read_text(encoding='utf-8'))
 
     def test_repo_install_only_four_files(self):
         repo = self.root / 'repo'
