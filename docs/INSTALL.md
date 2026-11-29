@@ -21,6 +21,14 @@ The marketplace catalog lives at `.github/plugin/marketplace.json` and points to
 
 In VS Code, the same syntax works in `chat.plugins.marketplaces`. In a repository settings file, add `"ref": "v1.0.0"` to the marketplace `source`. To move to a new version, change the ref.
 
+The Copilot CLI records the pin as `ref` in `~/.copilot/settings.json` and won't re-register a marketplace that already exists. To change a CLI pin, for example to move to a newer release or back to an older one:
+
+```sh
+copilot plugin marketplace remove camvandy-tools --force   # also uninstalls aeis
+copilot plugin marketplace add camvandy/aeis#v1.0.0
+copilot plugin install aeis@camvandy-tools
+```
+
 ### Repository default (optional)
 
 To recommend AEIS to everyone working in one repository, merge [`repository-settings.example.json`](../optional/repository-settings.example.json) into that repository's `.github/copilot/settings.json`. Copilot CLI, VS Code and Copilot cloud agent read `extraKnownMarketplaces` and `enabledPlugins`. This recommends the plugin but does not make it mandatory. Personal overrides belong in `.github/copilot/settings.local.json`, which should not be committed.
