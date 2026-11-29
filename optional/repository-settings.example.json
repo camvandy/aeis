@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "camvandy-tools": {
+      "source": {
+        "source": "github",
+        "repo": "camvandy/aeis"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "aeis@camvandy-tools": true
+  }
+}

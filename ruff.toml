@@ -1,0 +1,6 @@
+# Bug-focused lint rules only; formatting is intentionally not enforced.
+target-version = "py310"
+extend-exclude = [".venv"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "B", "UP"]

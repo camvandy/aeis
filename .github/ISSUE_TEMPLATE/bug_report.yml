@@ -1,0 +1,70 @@
+name: 🐛 Bug report
+description: AEIS installed or behaved differently from the documentation.
+title: 'bug: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Never paste secrets, tokens, proprietary code, internal logs or personal data.
+  - type: input
+    id: version
+    attributes:
+      label: AEIS version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client
+      options:
+        - VS Code (Copilot harness)
+        - GitHub Copilot CLI
+        - GitHub Copilot desktop app
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: client-version
+    attributes:
+      label: Client version and OS
+      placeholder: VS Code 1.148.0 on macOS 26
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: Installation method
+      options:
+        - Marketplace plugin (camvandy/aeis)
+        - Local plugin directory
+        - Optional installer (scripts/aeis.py)
+        - Manual copy of agent profiles
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the prompt, observed workers, model/effort shown by the client (if visible) and the outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: A disposable repository or one of the fixtures in docs/ACCEPTANCE.md is ideal.
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed secrets, proprietary code and personal data from this report.
+          required: true

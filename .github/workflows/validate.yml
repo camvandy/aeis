@@ -1,0 +1,78 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15'
+      - run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - run: ruff check --output-format=github .
+
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Oldest supported installer runtime and newest stable release.
+        python: ['3.10', '3.15']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/package.py --output dist
+      - name: Verify package checksums
+        shell: python
+        run: |
+          import hashlib, pathlib
+          dist = pathlib.Path('dist')
+          lines = (dist / 'SHA256SUMS.txt').read_text(encoding='utf-8').splitlines()
+          assert len(lines) == 2, lines
+          for line in lines:
+              digest, name = line.split('  ')
+              actual = hashlib.sha256((dist / name).read_bytes()).hexdigest()
+              assert actual == digest, f'{name}: {actual} != {digest}'
+              print(f'OK {name}')
+
+  result:
+    # Single stable status check for branch protection, independent of matrix size.
+    name: Validate result
+    if: always()
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all validation jobs to succeed
+        env:
+          LINT: ${{ needs.lint.result }}
+          TEST: ${{ needs.test.result }}
+        run: |
+          echo "lint=$LINT test=$TEST"
+          test "$LINT" = success && test "$TEST" = success

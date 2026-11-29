@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated release packages
+dist/
+
+# Local Copilot overrides and editor/OS noise
+.github/copilot/settings.local.json
+.DS_Store

@@ -1,0 +1,29 @@
+name: 💡 Improvement
+description: Propose a change based on an observed weakness or a new capability.
+title: 'feat: '
+labels: [enhancement]
+body:
+  - type: textarea
+    id: weakness
+    attributes:
+      label: Observed weakness or need
+      description: What did AEIS do (or fail to do) on a real task?
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Representative task
+      description: A generic, reproducible example. Do not include proprietary material.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

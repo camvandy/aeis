@@ -1,0 +1,18 @@
+{
+  "name": "camvandy-tools",
+  "owner": {
+    "name": "camvandy"
+  },
+  "metadata": {
+    "description": "AEIS Copilot plugins",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "aeis",
+      "description": "Adaptive Engineering Intelligence System: competitive parallel reasoning, architecture and verified implementation for GitHub Copilot.",
+      "version": "1.0.0",
+      "source": "./plugins/aeis"
+    }
+  ]
+}

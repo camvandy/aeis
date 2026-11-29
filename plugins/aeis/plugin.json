@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aeis",
+  "description": "Adaptive Engineering Intelligence System: competitive parallel reasoning, architecture and verified implementation for GitHub Copilot.",
+  "version": "1.0.0",
+  "author": {
+    "name": "camvandy"
+  },
+  "repository": "https://github.com/camvandy/aeis",
+  "homepage": "https://github.com/camvandy/aeis",
+  "license": "MIT",
+  "keywords": [
+    "github-copilot",
+    "multi-agent",
+    "agent-orchestration",
+    "code-review",
+    "software-engineering"
+  ]
+}
