@@ -27,7 +27,7 @@ AEIS v1.0.0 is the first official release of the architecture previously develop
 
 ### Verification
 
-- Static: 16 automated tests covering profiles, manifests, installer behavior, packaging and regression fixtures.
+- Static: 16 automated tests covering profiles, manifests, installer behavior, packaging and regression fixtures. They pass on Linux, macOS and Windows; a Windows-only test failure caused by locale-dependent file decoding was found by the new CI matrix and fixed.
 - Live, with Copilot CLI 1.0.106 on macOS using disposable repositories:
   - direct lookup
   - parallel Solvers with an independent Critic
